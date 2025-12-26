@@ -3,7 +3,6 @@
  * Handles communication with the backend triage service
  */
 
-import { toast } from 'react-hot-toast';
 import { TriageRequest, TriageResponse } from './types';
 import { API_CONFIG } from './constants';
 
@@ -48,12 +47,13 @@ class TriageAPI {
 
       return result.data;
     } catch (error) {
-      if (error.name === 'AbortError') {
+      if (error instanceof Error && error.name === 'AbortError') {
         throw new Error('Request timeout - please try again');
       }
       
       console.error('Triage API Error:', error);
-      throw new Error(`Failed to analyze symptoms: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+      throw new Error(`Failed to analyze symptoms: ${errorMessage}`);
     }
   }
 
@@ -62,11 +62,15 @@ class TriageAPI {
    */
   async checkHealth(): Promise<boolean> {
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+      
       const response = await fetch(`${this.baseURL}${API_CONFIG.endpoints.health}`, {
         method: 'GET',
-        timeout: 5000
+        signal: controller.signal
       });
       
+      clearTimeout(timeoutId);
       return response.ok;
     } catch (error) {
       console.error('Health check failed:', error);
@@ -113,5 +117,6 @@ class TriageAPI {
   }
 }
 
-// Export singleton instance
+// Export both class and instance
+export { TriageAPI };
 export const triageAPI = new TriageAPI();
