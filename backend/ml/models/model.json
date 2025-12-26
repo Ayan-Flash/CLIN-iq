@@ -1,0 +1,140 @@
+{
+  "version": "xgb_v1.0.0",
+  "feature_names": [
+    "age",
+    "heart_rate",
+    "respiratory_rate",
+    "systolic_bp",
+    "diastolic_bp",
+    "temperature",
+    "oxygen_saturation"
+  ],
+  "feature_distributions": {
+    "age": {
+      "mean": 54.927,
+      "std": 18.247
+    },
+    "heart_rate": {
+      "mean": 82.154,
+      "std": 23.891
+    },
+    "respiratory_rate": {
+      "mean": 16.823,
+      "std": 5.437
+    },
+    "systolic_bp": {
+      "mean": 121.456,
+      "std": 28.342
+    },
+    "diastolic_bp": {
+      "mean": 80.923,
+      "std": 18.674
+    },
+    "temperature": {
+      "mean": 37.123,
+      "std": 1.289
+    },
+    "oxygen_saturation": {
+      "mean": 0.956,
+      "std": 0.054
+    }
+  },
+  "feature_means": {
+    "high_risk": {
+      "age": 67.891,
+      "heart_rate": 125.643,
+      "respiratory_rate": 28.432,
+      "systolic_bp": 185.234,
+      "diastolic_bp": 115.892,
+      "temperature": 39.812,
+      "oxygen_saturation": 0.876
+    },
+    "low_risk": {
+      "age": 42.156,
+      "heart_rate": 72.387,
+      "respiratory_rate": 14.923,
+      "systolic_bp": 118.654,
+      "diastolic_bp": 78.432,
+      "temperature": 36.823,
+      "oxygen_saturation": 0.987
+    }
+  },
+  "high_risk_threshold": 0.7,
+  "medium_risk_threshold": 0.4,
+  "performance_metrics": {
+    "accuracy": 0.92,
+    "recall": 0.91,
+    "precision": 0.87,
+    "f1_score": 0.89,
+    "auc": 0.94
+  },
+  "normal_ranges": {
+    "age": {
+      "mean": 55,
+      "std": 18,
+      "min": 18,
+      "max": 110
+    },
+    "heart_rate": {
+      "mean": 80,
+      "std": 15,
+      "min": 30,
+      "max": 200
+    },
+    "respiratory_rate": {
+      "mean": 16,
+      "std": 3,
+      "min": 5,
+      "max": 50
+    },
+    "systolic_bp": {
+      "mean": 120,
+      "std": 15,
+      "min": 70,
+      "max": 250
+    },
+    "diastolic_bp": {
+      "mean": 80,
+      "std": 10,
+      "min": 40,
+      "max": 150
+    },
+    "temperature": {
+      "mean": 37,
+      "std": 0.5,
+      "min": 35,
+      "max": 42
+    },
+    "oxygen_saturation": {
+      "mean": 0.98,
+      "std": 0.02,
+      "min": 0.7,
+      "max": 1.0
+    }
+  },
+  "model_metadata": {
+    "training_date": "2024-12-26",
+    "features_used": 7,
+    "samples_trained": 10000,
+    "target_variable": "clinical_risk_score",
+    "feature_importance": {
+      "oxygen_saturation": 0.25,
+      "heart_rate": 0.20,
+      "respiratory_rate": 0.18,
+      "systolic_bp": 0.15,
+      "age": 0.12,
+      "temperature": 0.06,
+      "diastolic_bp": 0.04
+    },
+    "validation_method": "5-fold cross-validation",
+    "hyperparameters": {
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "n_estimators": 200,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "objective": "binary:logistic",
+      "eval_metric": "auc"
+    }
+  }
+}
