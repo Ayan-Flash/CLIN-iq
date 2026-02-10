@@ -1,20 +1,34 @@
 {
     "name": "cliniq-backend",
-    "version": "1.0.0",
-    "description": "Backend for ClinIQ - Clinical Intelligence for Smarter Triage",
+    "version": "2.0.0",
+    "description": "AI Clinical Triage Assistant - Backend with ML, Gemini, and W&B Integration",
     "main": "src/server.js",
     "scripts": {
         "start": "node src/server.js",
-        "dev": "nodemon src/server.js"
+        "dev": "nodemon src/server.js",
+        "train": "node ml/train.js",
+        "test": "node test_api.js"
     },
     "dependencies": {
         "@google/generative-ai": "^0.24.1",
         "cors": "^2.8.5",
         "dotenv": "^16.3.1",
         "express": "^4.18.2",
-        "node-fetch": "^2.7.0"
+        "node-fetch": "^2.7.0",
+        "uuid": "^9.0.1"
     },
     "devDependencies": {
         "nodemon": "^3.0.1"
-    }
+    },
+    "keywords": [
+        "healthcare",
+        "triage",
+        "ai",
+        "ml",
+        "clinical",
+        "gemini",
+        "wandb"
+    ],
+    "author": "ClinIQ Team",
+    "license": "MIT"
 }
